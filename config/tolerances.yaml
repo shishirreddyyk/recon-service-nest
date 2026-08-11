@@ -1,0 +1,31 @@
+# Reconciliation tolerances, per currency.
+#
+# YAML rather than code because an operations lead changing a JPY tolerance
+# should be a reviewed config edit, not a pull request against the engine. It is
+# also the artifact an auditor asks for when they want to know what the system
+# was allowed to net at a point in time.
+useReferenceMatching: true
+
+tolerances:
+  # No tolerance unless a currency explicitly grants one. A break is the safe
+  # default; silently netting differences is not.
+  default:
+    amountMinor: 0
+    dateShiftDays: 0
+
+  USD:
+    # 1 cent absorbs FX and rounding noise without hiding a real difference.
+    amountMinor: 1
+    dateShiftDays: 1
+
+  EUR:
+    amountMinor: 1
+    dateShiftDays: 1
+
+  JPY:
+    # JPY has no minor unit, so a tolerance of 1 is a whole yen. Kept at zero
+    # deliberately - a one-yen tolerance is a hundred times looser than a
+    # one-cent USD tolerance, which is the sort of thing that gets copied
+    # across currencies without anyone noticing.
+    amountMinor: 0
+    dateShiftDays: 1
